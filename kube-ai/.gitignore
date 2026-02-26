@@ -1,0 +1,19 @@
+# Build output
+kube-ai
+dist/
+
+# Go
+*.test
+*.out
+vendor/
+
+# Config (contains API keys)
+~/.kube-ai/
+
+# macOS
+.DS_Store
+
+# IDE
+.idea/
+.vscode/
+*.swp

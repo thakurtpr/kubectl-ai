@@ -6,4 +6,5 @@ use (
 	.
 	./gollm
 	./kubectl-utils
+	./kube-ai
 )

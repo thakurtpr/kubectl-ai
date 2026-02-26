@@ -1,0 +1,70 @@
+version: 2
+
+project_name: kube-ai
+
+before:
+  hooks:
+    - go mod tidy
+
+builds:
+  - id: kube-ai
+    main: .
+    binary: kube-ai
+    env:
+      - CGO_ENABLED=0
+    goos:
+      - linux
+      - darwin
+      - windows
+    goarch:
+      - amd64
+      - arm64
+    ignore:
+      - goos: windows
+        goarch: arm64
+    ldflags:
+      - -s -w
+      - -X main.version={{.Version}}
+      - -X main.commit={{.Commit}}
+      - -X main.date={{.Date}}
+
+archives:
+  - id: kube-ai
+    builds:
+      - kube-ai
+    name_template: "{{ .ProjectName }}_{{ .Os }}_{{ .Arch }}"
+    format: tar.gz
+    format_overrides:
+      - goos: windows
+        format: zip
+    files:
+      - README.md
+      - LICENSE
+
+checksum:
+  name_template: "checksums.txt"
+  algorithm: sha256
+
+release:
+  github:
+    owner: thakurpr
+    name: kube-ai
+  draft: false
+  prerelease: auto
+  name_template: "{{.Tag}}"
+  header: |
+    ## kube-ai {{.Tag}}
+
+    AI-powered Kubernetes diagnostics in your terminal.
+  footer: |
+    **Full Changelog**: https://github.com/thakurpr/kube-ai/compare/{{.PreviousTag}}...{{.Tag}}
+
+changelog:
+  sort: asc
+  filters:
+    exclude:
+      - "^docs:"
+      - "^test:"
+      - "^ci:"
+      - Merge pull request
+      - Merge branch
